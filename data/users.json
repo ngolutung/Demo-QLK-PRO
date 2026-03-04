@@ -1,0 +1,47 @@
+[
+  {
+    "username": "admin",
+    "password": "050989",
+    "role": "ADMIN"
+  },
+  {
+    "username": "tung",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "kho1",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "xuong1",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "xuong2",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "xuong3",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "kho2",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "kho3",
+    "password": "123456",
+    "role": "USER"
+  },
+  {
+    "username": "kho4",
+    "password": "123456",
+    "role": "USER"
+  }
+]

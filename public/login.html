@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Đăng nhập</title>
+</head>
+<body>
+<h2>ĐĂNG NHẬP</h2>
+
+<input id="username" placeholder="Tên đăng nhập"><br><br>
+<input id="password" type="password" placeholder="Mật khẩu"><br><br>
+
+<select id="area">
+    <option value="XUONG">Xưởng Sản Xuất</option>
+    <option value="KHO">Kho</option>
+</select><br><br>
+
+<button onclick="login()">Đăng Nhập</button>
+<button onclick="location.href='reset.html'">Quên mật khẩu</button>
+
+<script>
+function login() {
+    fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            username: username.value,
+            password: password.value,
+            area: area.value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success)
+            window.location = data.redirect;
+        else
+            alert("Sai thông tin");
+    });
+}
+</script>
+</body>
+</html>

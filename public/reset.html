@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Cấp lại mật khẩu</h2>
+
+<input id="username" placeholder="Tên đăng nhập"><br><br>
+<input id="newPassword" type="password" placeholder="Mật khẩu mới"><br><br>
+<input id="confirm" type="password" placeholder="Xác nhận"><br><br>
+
+<button onclick="reset()">Cấp lại mật khẩu</button>
+
+<script>
+function reset() {
+    const username = document.getElementById("username").value.trim();
+    const newPassword = document.getElementById("newPassword").value.trim();
+    const confirmPassword = document.getElementById("confirm").value.trim();
+
+    if (newPassword !== confirmPassword) {
+        alert("Không khớp");
+        return;
+    }
+
+    fetch("/reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, newPassword })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Đổi thành công");
+            window.location = "login.html";
+        } else {
+            alert(data.msg);
+        }
+    });
+}
+</script>
+
+</body>
+</html>
